@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+
+# Do NOT upload the huge uncompressed model
+car_price_model.pkl
+
+# Keep the compressed ones!
+# car_price_model.pkl.gz  (This one goes to Github)
+# car_price_model.pkl.lzma
