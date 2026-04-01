@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Price Predictor</title>
+    <!-- Google Fonts for Modern Feel -->
+    <link href="https://fonts.googleapis.css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/3202/3202926.png" type="image/x-icon">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/3202/3202926.png" alt="Car Logo" class="logo-img">
+                <h1>Car Price Predictor</h1>
+            </div>
+            <p class="subtitle">Get an instant, AI-powered market estimate for your vehicle.</p>
+        </header>
+
+        <!-- Main Form Section -->
+        <main class="main-content glass-panel">
+            <form id="predictionForm" class="prediction-form">
+                
+                <h3 class="section-title">Vehicle Specifications</h3>
+                
+                <div class="form-grid">
+                    <!-- Manufacturer -->
+                    <div class="input-group">
+                        <label for="manufacturer">Manufacturer</label>
+                        <select id="manufacturer" name="manufacturer" required>
+                            {% for m in manufacturers %}
+                            <option value="{{ m }}" {% if m == 'TOYOTA' %}selected{% endif %}>{{ m }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Production Year -->
+                    <div class="input-group">
+                        <label for="prod_year">Production Year</label>
+                        <input type="number" id="prod_year" name="prod_year" min="1990" max="2026" value="2015" required>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="input-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category" required>
+                            {% for c in categories %}
+                            <option value="{{ c }}" {% if c == 'Sedan' %}selected{% endif %}>{{ c }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Leather Interior -->
+                    <div class="input-group">
+                        <label>Leather Interior</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="leather_interior" value="Yes" checked> Yes
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="leather_interior" value="No"> No
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Fuel Type -->
+                    <div class="input-group">
+                        <label for="fuel_type">Fuel Type</label>
+                        <select id="fuel_type" name="fuel_type" required>
+                            {% for f in fuel_types %}
+                            <option value="{{ f }}" {% if f == 'Petrol' %}selected{% endif %}>{{ f }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Engine Volume -->
+                    <div class="input-group">
+                        <label for="engine_volume">Engine Volume (L)</label>
+                        <input type="number" id="engine_volume" name="engine_volume" min="1.0" max="6.0" step="0.1" value="2.0" required>
+                    </div>
+
+                    <!-- Cylinders -->
+                    <div class="input-group">
+                        <label for="cylinders">Cylinders</label>
+                        <input type="number" id="cylinders" name="cylinders" min="2" max="12" value="4" required>
+                    </div>
+
+                    <!-- Airbags -->
+                    <div class="input-group">
+                        <label for="airbags">Airbags</label>
+                        <input type="number" id="airbags" name="airbags" min="0" max="10" value="4" required>
+                    </div>
+
+                    <!-- Mileage -->
+                    <div class="input-group">
+                        <label for="mileage">Mileage (km)</label>
+                        <input type="number" id="mileage" name="mileage" min="0" step="1000" value="100000" required>
+                    </div>
+
+                    <!-- Gear Box Type -->
+                    <div class="input-group">
+                        <label for="gear_box_type">Gear Box Type</label>
+                        <select id="gear_box_type" name="gear_box_type" required>
+                            {% for g in gear_box_types %}
+                            <option value="{{ g }}">{{ g }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Wheel Position -->
+                    <div class="input-group">
+                        <label for="wheel_position">Wheel Position</label>
+                        <select id="wheel_position" name="wheel_position" required>
+                            {% for w in wheel_positions %}
+                            <option value="{{ w }}">{{ w }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="submit-section">
+                    <button type="submit" id="submitBtn" class="btn-primary">
+                        <span class="btn-text">Predict Market Price</span>
+                        <div class="loader hidden" id="btnLoader"></div>
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Result Display -->
+            <div id="resultContainer" class="result-container hidden">
+                <p class="result-label">Estimated Market Value</p>
+                <h2 id="predictedPrice" class="price-display"></h2>
+                <p id="predictionSubtext" class="subtext"></p>
+            </div>
+
+            <!-- Error Display -->
+            <div id="errorContainer" class="error-container hidden">
+                <p id="errorText" class="error-text"></p>
+            </div>
+            
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
